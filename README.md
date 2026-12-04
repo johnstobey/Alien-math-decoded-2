@@ -1,5 +1,14 @@
 # Independent Duodenary Mathematics
 
+## Current engineering frontier — 2026-12-04
+
+This independent formal mathematics repository contributes checked finite-residue, affine/canonical representation and operation-integrity results to cross-repository engineering verification. The inspected main commit `435afbdba59a117ee55861dc7f5906cbd425a7de` adds geometric jigsaw, typed semantic and contamination conformance cases; its [Lean proof build passed](https://github.com/johnstobey/Alien-math-decoded-2/actions/runs/45592057931). No open pull request was visible at inspection.
+
+The [cross-repository assessment](https://github.com/johnstobey/Ravenproofs/blob/7df51518bb521666c03b4ee23ef8084b99053905/research/GI-CPRX-TECH-01/REPOSITORY_FRONTIER_ASSESSMENT_2026-12-04.md) records how these scoped mathematical results relate to native encoding, language realization and EBD/RECA. Existing formal proofs remain within their declared assumptions; new EMLR recursive allocation, mixed-carrier and semantic-operation proof obligations require separately checked statements and dependencies. No general English-semantic equivalence, complexity-theoretic closure or whole-system acceptance is inferred from finite conformance. The project retains its independent source and dependency boundaries.
+
+Historical mathematical results, open proof obligations and reproducibility instructions below are preserved.
+
+
 An independent Lean 4 project about finite residue rings and binary vectors.
 No predecessor project is a source or dependency.
 
