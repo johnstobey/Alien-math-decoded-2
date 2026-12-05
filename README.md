@@ -1,3 +1,23 @@
+# Alien-math-decoded-2 — accomplishment and evidence index
+
+Independent formal mathematical verification: finite rings, typed station programs, exact codecs and register dynamics.
+
+## Established accomplishments
+
+Historical audited dossier at 65e0db1 records 350 named theorems and 13 passing harness checks; later README reports a library inventory of 447 declarations, plus 16 separately audited phase experiments (not added to the historical count). The four-symbol single-tape compiler component has exact two-instruction expansion per combined write/move. General multi-tape and complexity-equivalence bridges remain open; no prize-problem proof or cryptographic security claim.
+
+[README.md](README.md) · [lakefile.lean](lakefile.lean) · [lean-toolchain](lean-toolchain) · [lake-manifest.json](lake-manifest.json) · [claim_manifest.json](claim_manifest.json) · [verification/PROOF_DEPENDENCY_MAP.md](verification/PROOF_DEPENDENCY_MAP.md) · [verification/PIPELINE_DEPLOYMENT.md](verification/PIPELINE_DEPLOYMENT.md) · [verification/STATUS.md](verification/STATUS.md) · [verification/POST_MICROCODE.md](verification/POST_MICROCODE.md) · [verification/PHASE_ALIGNMENT.md](verification/PHASE_ALIGNMENT.md) · [verification/CLOSURE_EXECUTION.md](verification/CLOSURE_EXECUTION.md)
+
+## Presentation index
+
+[ACHIEVEMENTS.md](ACHIEVEMENTS.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [MATHEMATICS.md](MATHEMATICS.md) · [CONTRIBUTIONS.md](CONTRIBUTIONS.md) · [CAPABILITIES.md](CAPABILITIES.md) · [DEMONSTRATIONS.md](DEMONSTRATIONS.md) · [VERIFICATION.md](VERIFICATION.md) · [BENCHMARKS.md](BENCHMARKS.md) · [PROVENANCE.md](PROVENANCE.md) · [STATUS.md](STATUS.md) · [ROADMAP.md](ROADMAP.md) · [CONTINUATION.md](CONTINUATION.md) · [AGENTS.md](AGENTS.md)
+
+## Remaining integration
+
+Conserve formal results; continue the open general multi-tape compiler and remaining atomic obligations in the existing closure register. Reproduce actual pinned build and axiom audit.
+
+---
+
 # Independent Duodenary Mathematics
 
 ## Current engineering frontier — 2026-12-04

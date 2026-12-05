@@ -1,0 +1,11 @@
+# Status
+
+## Inherited
+Historical audited dossier at 65e0db1 records 350 named theorems and 13 passing harness checks; later README reports a library inventory of 447 declarations, plus 16 separately audited phase experiments (not added to the historical count). The four-symbol single-tape compiler component has exact two-instruction expansion per combined write/move. General multi-tape and complexity-equivalence bridges remain open; no prize-problem proof or cryptographic security claim.
+
+## Frontier
+Conserve formal results; continue the open general multi-tape compiler and remaining atomic obligations in the existing closure register. Reproduce actual pinned build and axiom audit.
+
+[Continuation](CONTINUATION.md)
+
+Frozen inspection: `456d1da8bd295aeb44ff5c7c7854a0729bfacadf` (main). Historical evidence is not a fresh execution or acceptance receipt.
