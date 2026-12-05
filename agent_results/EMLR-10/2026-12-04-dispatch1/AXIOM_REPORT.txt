@@ -1,0 +1,15 @@
+EMLR-10 AXIOM REPORT — landing 2 — 2026-12-04
+Source of record: EMLR10/Core.lean (compiled via `lake env lean EMLR10/Core.lean`,
+exit 0; #print axioms output captured verbatim below).
+
+'EMLR10.Core.wf_compose' does not depend on any axioms
+'EMLR10.Core.wf_preservation_under_composition' does not depend on any axioms
+'EMLR10.Core.denote_add_is_kernel_add' depends on axioms: [propext, Quot.sound]
+'EMLR10.Core.denote_reflection_is_kernel_reflection' depends on axioms: [propext, Quot.sound]
+'EMLR10.Core.denote_antipode_is_kernel_antipode' depends on axioms: [propext, Quot.sound]
+
+VERDICT: 5/5 theorems clean. Allowed axioms only (propext, Quot.sound,
+Classical.choice unused). ZERO sorryAx. No new axioms introduced.
+Note: first attempt (see CORE_COMPILE_FIRST_ATTEMPT.log) leaked sorryAx into
+two theorems via a failed match alternative in `denote`; eliminated by the
+apply-arm fix, not by weakening any statement.

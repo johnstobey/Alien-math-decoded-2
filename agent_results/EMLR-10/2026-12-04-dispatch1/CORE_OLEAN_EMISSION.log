@@ -1,0 +1,5 @@
+'EMLR10.Core.wf_compose' does not depend on any axioms
+'EMLR10.Core.wf_preservation_under_composition' does not depend on any axioms
+'EMLR10.Core.denote_add_is_kernel_add' depends on axioms: [propext, Quot.sound]
+'EMLR10.Core.denote_reflection_is_kernel_reflection' depends on axioms: [propext, Quot.sound]
+'EMLR10.Core.denote_antipode_is_kernel_antipode' depends on axioms: [propext, Quot.sound]

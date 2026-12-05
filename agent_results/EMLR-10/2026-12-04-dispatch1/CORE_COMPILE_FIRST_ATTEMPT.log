@@ -1,0 +1,21 @@
+EMLR10/Core.lean:46:2: error: type mismatch
+  denote fn x
+has type
+  ZMod 144 : Type
+but is expected to have type
+  ZMod 144 → ZMod 144 : Type
+EMLR10/Core.lean:65:2: error: tactic 'rfl' failed, the left-hand side
+  (stationMeaning StationExpr.reflect) x
+is not definitionally equal to the right-hand side
+  reflectStation x
+x : ZMod 12
+⊢ (stationMeaning StationExpr.reflect) x = reflectStation x
+'EMLR10.Core.wf_compose' does not depend on any axioms
+'EMLR10.Core.wf_preservation_under_composition' does not depend on any axioms
+'EMLR10.Core.denote_add_is_kernel_add' depends on axioms: [propext, sorryAx, Quot.sound]
+'EMLR10.Core.denote_reflection_is_kernel_reflection' depends on axioms: [propext, sorryAx, Quot.sound]
+'EMLR10.Core.denote_antipode_is_kernel_antipode' depends on axioms: [propext, Quot.sound]
+
+real	0m49.465s
+user	0m1.256s
+sys	0m2.534s
