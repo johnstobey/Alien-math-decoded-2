@@ -1,3 +1,4 @@
 .lake/
 
 dist/
+__pycache__/

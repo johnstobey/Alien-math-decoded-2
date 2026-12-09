@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "scope": "Python finite reference checks only; no Lean compilation",
+  "checks": {
+    "distinct affine permutations": 1,
+    "distinct oriented frames": 1,
+    "CRT reconstruction": 12,
+    "triangle-square intersection": 12,
+    "frame roundtrip": 48,
+    "three-point reconstruction": 48,
+    "paired orbit preservation": 576,
+    "antipodal commutation": 576,
+    "affine composition": 27648,
+    "affine mask closure": 3072,
+    "mask intersection equivariance": 196608,
+    "decodeKeyMask_encodeKeyMask": 49152,
+    "encodeKeyMask_decodeKeyMask": 49152,
+    "CRT idempotents": 3,
+    "recursive CRT reconstruction": 1884,
+    "local orbit order": 3,
+    "recursive affine cardinality": 3,
+    "lift fiber census": 2,
+    "admission truth table": 4
+  },
+  "total": 328805,
+  "failures": 0
+}
