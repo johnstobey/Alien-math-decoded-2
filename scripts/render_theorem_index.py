@@ -9,7 +9,7 @@ match = re.search(r'AUDIT PASSED: (\d+) theorem declarations', audit)
 assert match, 'Missing successful library audit'
 count = int(match[1])
 axioms = dict(re.findall(
-    r"'IndependentDuodenary\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", audit))
+    r"'IndependentDuodenary\.([\w.]+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", audit))
 old = (root / 'verification/THEOREMS.md').read_text()
 methods = {}
 for block in re.split(r'^## `', old, flags=re.M)[1:]:
@@ -65,15 +65,35 @@ def proof_separator(text, start):
     raise ValueError('No proof separator found')
 
 
+def scoped_declarations(source):
+    """(name_end, start, scope-relative name) for each theorem, tracking namespace blocks."""
+    stack, found, pos = [], [], 0
+    for line in source.splitlines(keepends=True):
+        stripped = line.rstrip('\n')
+        m = re.match(r'namespace\s+(\S+)\s*$', stripped)
+        if m:
+            stack.append(m[1])
+        else:
+            m = re.match(r'end\s+(\S+)\s*$', stripped)
+            if m and stack and stack[-1] == m[1]:
+                stack.pop()
+            else:
+                m = re.match(r'(?:theorem|lemma)\s+(\w+)', stripped)
+                if m:
+                    scope = stack[1:] if stack[:1] == ['IndependentDuodenary'] else stack
+                    found.append((pos + m.end(), pos, '.'.join([*scope, m[1]])))
+        pos += len(line)
+    return found
+
+
 entries = []
 for path in sorted((root / 'IndependentDuodenary').glob('*.lean')):
     source = path.read_text()
-    declarations = list(re.finditer(r'^(?:theorem|lemma)\s+(\w+)', source, re.M))
-    for declaration in declarations:
-        end = proof_separator(source, declaration.end())
-        header = source[declaration.start():end].rstrip()
-        assert not re.search(r'\n(?:theorem|lemma|def)\s', header), declaration[1]
-        entries.append((declaration[1], path.relative_to(root), header))
+    for name_end, start, name in scoped_declarations(source):
+        end = proof_separator(source, name_end)
+        header = source[start:end].rstrip()
+        assert not re.search(r'\n(?:theorem|lemma|def)\s', header), name
+        entries.append((name, path.relative_to(root), header))
 assert len(entries) == count and {e[0] for e in entries} == set(axioms)
 assert all(name in methods for name, _, _ in entries), 'Missing reviewed proof method'
 lines = ['# Theorem-by-theorem audit', '',

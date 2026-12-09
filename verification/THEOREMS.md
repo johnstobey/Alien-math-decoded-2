@@ -1,6 +1,6 @@
 # Theorem-by-theorem audit
 
-All 447 named library declarations in namespace `IndependentDuodenary` compiled and passed the axiom audit. Complete source propositions are reproduced below. Exact elaborated propositions, proof terms and direct dependencies are retained in [axioms-and-proofs.txt](axioms-and-proofs.txt).
+All 494 named library declarations in namespace `IndependentDuodenary` compiled and passed the axiom audit. Complete source propositions are reproduced below. Exact elaborated propositions, proof terms and direct dependencies are retained in [axioms-and-proofs.txt](axioms-and-proofs.txt).
 
 ## `normalization_control_cardinality`
 
@@ -2745,6 +2745,558 @@ Axioms: `propext, Quot.sound`.
 
 Dependencies: see `DIRECT DEPENDENCIES fulgurite_discovery_preserves_satisfiability` and the printed proof in the machine-generated audit.
 
+## `RJMJ01.GeometricAdmission.admission_sound`
+
+Source: `IndependentDuodenary/GeometricAdmission.lean`. Compilation: **passed**.
+
+```lean
+theorem admission_sound {Valid Authorized : State → Transition → Prop}
+    {s : State} {t : Transition} (w : AdmissionWitness Valid Authorized s t) :
+    Admitted Valid Authorized s t
+```
+
+Proof method: Anonymous-constructor term projecting the witness fields.
+
+Axioms: `none`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.GeometricAdmission.admission_sound` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.GeometricAdmission.admission_complete`
+
+Source: `IndependentDuodenary/GeometricAdmission.lean`. Compilation: **passed**.
+
+```lean
+theorem admission_complete {Valid Authorized : State → Transition → Prop}
+    {s : State} {t : Transition} (h : Admitted Valid Authorized s t) :
+    AdmissionWitness Valid Authorized s t
+```
+
+Proof method: Anonymous-constructor term from the admission conjunction.
+
+Axioms: `none`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.GeometricAdmission.admission_complete` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.GeometricAdmission.admitted_iff`
+
+Source: `IndependentDuodenary/GeometricAdmission.lean`. Compilation: **passed**.
+
+```lean
+theorem admitted_iff (Valid Authorized : State → Transition → Prop) (s : State) (t : Transition) :
+    Admitted Valid Authorized s t ↔ Valid s t ∧ Authorized s t
+```
+
+Proof method: Definitional equality (`Iff.rfl`).
+
+Axioms: `none`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.GeometricAdmission.admitted_iff` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.GeometricAdmission.reject_invalid`
+
+Source: `IndependentDuodenary/GeometricAdmission.lean`. Compilation: **passed**.
+
+```lean
+theorem reject_invalid {Valid Authorized : State → Transition → Prop}
+    {s : State} {t : Transition} (h : ¬ Valid s t) :
+    ¬ Admitted Valid Authorized s t
+```
+
+Proof method: Term: applies the validity hypothesis to the first witness field.
+
+Axioms: `none`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.GeometricAdmission.reject_invalid` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.GeometricAdmission.reject_unauthorized`
+
+Source: `IndependentDuodenary/GeometricAdmission.lean`. Compilation: **passed**.
+
+```lean
+theorem reject_unauthorized {Valid Authorized : State → Transition → Prop}
+    {s : State} {t : Transition} (h : ¬ Authorized s t) :
+    ¬ Admitted Valid Authorized s t
+```
+
+Proof method: Term: applies the authorization hypothesis to the second witness field.
+
+Axioms: `none`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.GeometricAdmission.reject_unauthorized` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.GeometricAdmission.decideAdmission_correct`
+
+Source: `IndependentDuodenary/GeometricAdmission.lean`. Compilation: **passed**.
+
+```lean
+theorem decideAdmission_correct (Valid Authorized : State → Transition → Prop)
+    (s : State) (t : Transition) [Decidable (Valid s t)] [Decidable (Authorized s t)] :
+    decideAdmission Valid Authorized s t = true ↔ Admitted Valid Authorized s t
+```
+
+Proof method: `simp` unfolding of `decideAdmission` and `Admitted`.
+
+Axioms: `propext`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.GeometricAdmission.decideAdmission_correct` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.GeometricAdmission.admission_transport`
+
+Source: `IndependentDuodenary/GeometricAdmission.lean`. Compilation: **passed**.
+
+```lean
+theorem admission_transport
+    {Valid Authorized : State → Transition → Prop} {s s' : State} {t t' : Transition}
+    (hv : Valid s t ↔ Valid s' t') (ha : Authorized s t ↔ Authorized s' t') :
+    Admitted Valid Authorized s t ↔ Admitted Valid Authorized s' t'
+```
+
+Proof method: `simp only` rewriting with the validity and authorization equivalences.
+
+Axioms: `propext`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.GeometricAdmission.admission_transport` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.GeometricAdmission.frameTransport_accumulate`
+
+Source: `IndependentDuodenary/GeometricAdmission.lean`. Compilation: **passed**.
+
+```lean
+theorem frameTransport_accumulate (p : AffineStationParameter) (s : CoupledMaskState) (pi : Mask) :
+    frameTransport p (accumulate s pi) =
+      accumulate (frameTransport p s) (maskAct p pi)
+```
+
+Proof method: Case split on the state; `simp only` with `frameTransport`, `accumulate`, `maskAct_meet`.
+
+Axioms: `propext,
+ Classical.choice,
+ Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.GeometricAdmission.frameTransport_accumulate` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.GeometricAdmission.effectiveMask_frameTransport`
+
+Source: `IndependentDuodenary/GeometricAdmission.lean`. Compilation: **passed**.
+
+```lean
+theorem effectiveMask_frameTransport (p : AffineStationParameter) (s : CoupledMaskState) :
+    maskAct p (effectiveMask s) = effectiveMask (frameTransport p s)
+```
+
+Proof method: Case split on the state; term `maskAct_meet`.
+
+Axioms: `propext,
+ Classical.choice,
+ Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.GeometricAdmission.effectiveMask_frameTransport` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.GeometricAdmission.frame_transport_equivariance`
+
+Source: `IndependentDuodenary/GeometricAdmission.lean`. Compilation: **passed**.
+
+```lean
+theorem frame_transport_equivariance (p : AffineStationParameter) (aw fe pi : Mask) :
+    maskAct p (maskMeet (maskMeet aw pi) (maskMeet fe pi)) =
+      maskMeet (maskAct p (maskMeet aw pi)) (maskAct p (maskMeet fe pi))
+```
+
+Proof method: Term: `maskAct_meet` at the histories.
+
+Axioms: `propext,
+ Classical.choice,
+ Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.GeometricAdmission.frame_transport_equivariance` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.GeometricAdmission.coupled_intersection_transport`
+
+Source: `IndependentDuodenary/GeometricAdmission.lean`. Compilation: **passed**.
+
+```lean
+theorem coupled_intersection_transport (p : AffineStationParameter)
+    (s : CoupledMaskState) (pi : Mask) :
+    maskAct p (effectiveMask (accumulate s pi)) =
+      effectiveMask (accumulate (frameTransport p s) (maskAct p pi))
+```
+
+Proof method: Rewrites with `effectiveMask_frameTransport` and `frameTransport_accumulate`.
+
+Axioms: `propext,
+ Classical.choice,
+ Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.GeometricAdmission.coupled_intersection_transport` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.GeometricAdmission.keyMask_accumulate_transport`
+
+Source: `IndependentDuodenary/GeometricAdmission.lean`. Compilation: **passed**.
+
+```lean
+theorem keyMask_accumulate_transport (s : CoupledMaskState) (pi : Mask) :
+    transportKeyMask (fun x => accumulate x pi) (encodeKeyMask s) =
+      encodeKeyMask (accumulate s pi)
+```
+
+Proof method: Term: `transportKeyMask_encode` applied to the arguments.
+
+Axioms: `propext,
+ Classical.choice,
+ Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.GeometricAdmission.keyMask_accumulate_transport` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.maskSet_antipodal`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem maskSet_antipodal (c : Mask) (k : ZMod 12) :
+    k ∈ maskSet c ↔ k + 6 ∈ maskSet c
+```
+
+Proof method: Definitional unfolding (`change`), then rewriting with the mask closure property.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.maskSet_antipodal` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.binary_membership_iff_eq`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem binary_membership_iff_eq : ∀ x y : ZMod 2,
+    ((x = 1 ↔ y = 1) ↔ x = y)
+```
+
+Proof method: Exhaustive `decide` over `ZMod 2`.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.binary_membership_iff_eq` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.antipodal_mask_characterization`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem antipodal_mask_characterization (c : ZMod 12 → ZMod 2) :
+    (∀ k, c k = 1 ↔ c (k + 6) = 1) ↔ (∀ k, c k = c (k + 6))
+```
+
+Proof method: Constructor split; each direction pointwise by `binary_membership_iff_eq`.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.antipodal_mask_characterization` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.pairIndex_add_six`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem pairIndex_add_six : ∀ k : ZMod 12,
+    pairIndex (k + 6) = pairIndex k
+```
+
+Proof method: Exhaustive `decide` over `ZMod 12`.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.pairIndex_add_six` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.pairIndex_low`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem pairIndex_low : ∀ i : Fin 6, pairIndex (pairLow i) = i
+```
+
+Proof method: Exhaustive `decide` over `Fin 6`.
+
+Axioms: `propext, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.pairIndex_low` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.pairIndex_high`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem pairIndex_high : ∀ i : Fin 6, pairIndex (pairHigh i) = i
+```
+
+Proof method: Exhaustive `decide` over `Fin 6`.
+
+Axioms: `propext, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.pairIndex_high` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.pair_representative`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem pair_representative : ∀ k : ZMod 12,
+    k = pairLow (pairIndex k) ∨ k = pairHigh (pairIndex k)
+```
+
+Proof method: Exhaustive `decide` over `ZMod 12`.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.pair_representative` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.pairLow_lt`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem pairLow_lt : ∀ i : Fin 6, (pairLow i).val < 6
+```
+
+Proof method: Exhaustive `decide` over `Fin 6`.
+
+Axioms: `propext, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.pairLow_lt` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.pairHigh_not_lt`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem pairHigh_not_lt : ∀ i : Fin 6, ¬ (pairHigh i).val < 6
+```
+
+Proof method: Exhaustive `decide` over `Fin 6`.
+
+Axioms: `propext, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.pairHigh_not_lt` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.low_reconstruct`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem low_reconstruct : ∀ k : ZMod 12,
+    k.val < 6 → pairLow (pairIndex k) = k
+```
+
+Proof method: Exhaustive `decide` over `ZMod 12`.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.low_reconstruct` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.high_reconstruct`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem high_reconstruct : ∀ k : ZMod 12,
+    ¬ k.val < 6 → pairHigh (pairIndex k) = k
+```
+
+Proof method: Exhaustive `decide` over `ZMod 12`.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.high_reconstruct` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.binary_not_one_zero`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem binary_not_one_zero : ∀ x : ZMod 2, x ≠ 1 → x = 0
+```
+
+Proof method: Exhaustive `decide` over `ZMod 2`.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.binary_not_one_zero` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.mask_card`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem mask_card : Nat.card Mask = 64
+```
+
+Proof method: Cardinality transported along `maskEquivBits` (`Nat.card_congr`), then `Fintype.card_fun` and `ZMod.card`.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.mask_card` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.closed_mask_set_card`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem closed_mask_set_card : Nat.card ClosedMaskSet = 64
+```
+
+Proof method: Cardinality transported along `closedMaskSetEquiv`, then `mask_card`.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.closed_mask_set_card` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.affine_antipode_commute`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem affine_antipode_commute : ∀ (p : AffineStationParameter) (k : ZMod 12),
+    affineStationApply p (k + 6) = affineStationApply p k + 6
+```
+
+Proof method: Exhaustive `decide` over the unit affine parameters and `ZMod 12`.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.affine_antipode_commute` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.maskAct_antipodal`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem maskAct_antipodal (p : AffineStationParameter) (c : Mask) (k : ZMod 12) :
+    k ∈ maskSet (maskAct p c) ↔ k + 6 ∈ maskSet (maskAct p c)
+```
+
+Proof method: Term: `maskSet_antipodal` applied to the transformed mask.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.maskAct_antipodal` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.maskAct_set`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem maskAct_set (p : AffineStationParameter) (c : Mask) :
+    maskSet (maskAct p c) = (affineStationPermutation p) '' maskSet c
+```
+
+Proof method: Extensionality; unfolds the inverse action, rewrites by the inverse-permutation identity, then splits the image membership.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.maskAct_set` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.binary_meet_membership`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem binary_meet_membership : ∀ x y : ZMod 2,
+    (x * y = 1 ↔ x = 1 ∧ y = 1)
+```
+
+Proof method: Exhaustive `decide` over `ZMod 2`.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.binary_meet_membership` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.maskMeet_set`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem maskMeet_set (c d : Mask) : maskSet (maskMeet c d) = maskSet c ∩ maskSet d
+```
+
+Proof method: Extensionality; definitional unfolding, then `binary_meet_membership`.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.maskMeet_set` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.maskAct_meet`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem maskAct_meet (p : AffineStationParameter) (c d : Mask) :
+    maskAct p (maskMeet c d) = maskMeet (maskAct p c) (maskAct p d)
+```
+
+Proof method: Subtype extensionality; definitional equality (`rfl`).
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.maskAct_meet` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.coupled_mask_state_card`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem coupled_mask_state_card : Nat.card CoupledMaskState = 49152
+```
+
+Proof method: Cardinality transported along `coupledMaskBitsEquiv`, then the `Fintype` product and function cardinality lemmas (`simp only`, `norm_num`).
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.coupled_mask_state_card` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.represented_key_card`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem represented_key_card : Nat.card RepresentedKey = 49152
+```
+
+Proof method: Cardinality transported along `keyMaskCodec`, then `coupled_mask_state_card`.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.represented_key_card` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.transportKeyMask_encode`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem transportKeyMask_encode (T : CoupledMaskState → CoupledMaskState)
+    (s : CoupledMaskState) : transportKeyMask T (encodeKeyMask s) = encodeKeyMask (T s)
+```
+
+Proof method: `simp` unfolding of `transportKeyMask` and `Function.comp_def`.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.transportKeyMask_encode` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.transportKeyMask_decode`
+
+Source: `IndependentDuodenary/KeyMaskCodec.lean`. Compilation: **passed**.
+
+```lean
+theorem transportKeyMask_decode (T : CoupledMaskState → CoupledMaskState)
+    (q : RepresentedKey) : decodeKeyMask (transportKeyMask T q) = T (decodeKeyMask q)
+```
+
+Proof method: `simp` unfolding of `transportKeyMask` and `Function.comp_def`.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.transportKeyMask_decode` and the printed proof in the machine-generated audit.
+
 ## `conditional_level_return`
 
 Source: `IndependentDuodenary/MappingBoundary.lean`. Compilation: **passed**.
@@ -3160,6 +3712,176 @@ Proof method: Kernel-checked decidable computation (decide).
 Axioms: `propext, Quot.sound`.
 
 Dependencies: see `DIRECT DEPENDENCIES zero_divisor_mod_144` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.orientation_multiplier_crt`
+
+Source: `IndependentDuodenary/OrientedFrame.lean`. Compilation: **passed**.
+
+```lean
+theorem orientation_multiplier_crt : ∀ (s t : Bool),
+    (orientationMultiplier s t : ZMod 12) =
+      9 * orientationSign s + 4 * orientationSign t
+```
+
+Proof method: Exhaustive `decide` over the Boolean orientation pairs.
+
+Axioms: `propext, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.orientation_multiplier_crt` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.orientation_multiplier_chi`
+
+Source: `IndependentDuodenary/OrientedFrame.lean`. Compilation: **passed**.
+
+```lean
+theorem orientation_multiplier_chi : ∀ a : (ZMod 12)ˣ,
+    orientationMultiplier (chi4 a) (chi3 a) = a
+```
+
+Proof method: Exhaustive `decide` over the Boolean orientation pairs.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.orientation_multiplier_chi` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.chi_orientation_multiplier`
+
+Source: `IndependentDuodenary/OrientedFrame.lean`. Compilation: **passed**.
+
+```lean
+theorem chi_orientation_multiplier : ∀ (s t : Bool),
+    chi4 (orientationMultiplier s t) = s ∧
+    chi3 (orientationMultiplier s t) = t
+```
+
+Proof method: Exhaustive `decide` over the Boolean orientation pairs.
+
+Axioms: `propext, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.chi_orientation_multiplier` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.oriented_frame_card`
+
+Source: `IndependentDuodenary/OrientedFrame.lean`. Compilation: **passed**.
+
+```lean
+theorem oriented_frame_card : Nat.card OrientedFrame = 48
+```
+
+Proof method: Cardinality transported along `frameEquiv` (`Nat.card_congr`), then `Nat.card_eq_fintype_card` and the affine-parameter cardinality lemma.
+
+Axioms: `propext, Classical.choice, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.oriented_frame_card` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.square_multiplier`
+
+Source: `IndependentDuodenary/OrientedFrame.lean`. Compilation: **passed**.
+
+```lean
+theorem square_multiplier : ∀ (s t : Bool),
+    (orientationMultiplier s t : ZMod 12) * 3 = 3 * orientationSign s
+```
+
+Proof method: Exhaustive `decide` over the Boolean orientation pairs.
+
+Axioms: `propext, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.square_multiplier` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.triangle_multiplier`
+
+Source: `IndependentDuodenary/OrientedFrame.lean`. Compilation: **passed**.
+
+```lean
+theorem triangle_multiplier : ∀ (s t : Bool),
+    (orientationMultiplier s t : ZMod 12) * 4 = 4 * orientationSign t
+```
+
+Proof method: Exhaustive `decide` over the Boolean orientation pairs.
+
+Axioms: `propext, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.triangle_multiplier` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.squareVertex_correct`
+
+Source: `IndependentDuodenary/OrientedFrame.lean`. Compilation: **passed**.
+
+```lean
+theorem squareVertex_correct (f : OrientedFrame) (i : Fin 4) :
+    squareVertex f i = affineStationApply (compileFrame f) (3 * (i.val : ZMod 12))
+```
+
+Proof method: Definitional unfolding (`change`), then the orientation-multiplier identities.
+
+Axioms: `propext, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.squareVertex_correct` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.triangleVertex_correct`
+
+Source: `IndependentDuodenary/OrientedFrame.lean`. Compilation: **passed**.
+
+```lean
+theorem triangleVertex_correct (f : OrientedFrame) (i : Fin 3) :
+    triangleVertex f i = affineStationApply (compileFrame f) (4 * (i.val : ZMod 12))
+```
+
+Proof method: Definitional unfolding (`change`), then the orientation-multiplier identities.
+
+Axioms: `propext, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.triangleVertex_correct` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.affine_three_point_reconstruction`
+
+Source: `IndependentDuodenary/OrientedFrame.lean`. Compilation: **passed**.
+
+```lean
+theorem affine_three_point_reconstruction (p : AffineStationParameter) :
+    (p.1 : ZMod 12) = affineStationApply p 4 - affineStationApply p 3 ∧
+    p.2 = affineStationApply p 0
+```
+
+Proof method: Constructor split; each component by unfolding `affineStationApply` and `ring` or `simp`.
+
+Axioms: `propext, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.affine_three_point_reconstruction` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.station_three_point_reconstruction`
+
+Source: `IndependentDuodenary/OrientedFrame.lean`. Compilation: **passed**.
+
+```lean
+theorem station_three_point_reconstruction (e : StationExpr) :
+    ((compileStation e).1 : ZMod 12) = stationMeaning e 4 - stationMeaning e 3 ∧
+    (compileStation e).2 = stationMeaning e 0
+```
+
+Proof method: Rewrites the station to its affine parameters by `station_compile_correct`, then applies `affine_three_point_reconstruction`.
+
+Axioms: `propext, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.station_three_point_reconstruction` and the printed proof in the machine-generated audit.
+
+## `RJMJ01.affine_three_points_separate`
+
+Source: `IndependentDuodenary/OrientedFrame.lean`. Compilation: **passed**.
+
+```lean
+theorem affine_three_points_separate (p q : AffineStationParameter)
+    (h0 : affineStationApply p 0 = affineStationApply q 0)
+    (h3 : affineStationApply p 3 = affineStationApply q 3)
+    (h4 : affineStationApply p 4 = affineStationApply q 4) : p = q
+```
+
+Proof method: `Prod.ext` and `Units.ext` on the parameter pair; each component recovered from the three equal observations by `affine_three_point_reconstruction`.
+
+Axioms: `propext, Quot.sound`.
+
+Dependencies: see `DIRECT DEPENDENCIES RJMJ01.affine_three_points_separate` and the printed proof in the machine-generated audit.
 
 ## `station_word_action_composition`
 
