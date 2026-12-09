@@ -88,7 +88,7 @@ abbrev PairBits := Fin 6 → ZMod 2
 def compressMask (c : Mask) : PairBits := fun i => c.val (pairLow i)
 
 def expandMask (v : PairBits) : Mask :=
-  ⟨fun k => v (pairIndex k), fun k => by rw [pairIndex_add_six]⟩
+  ⟨fun k => v (pairIndex k), fun k => by dsimp only; rw [pairIndex_add_six]⟩
 
 @[simp] theorem compress_expand (v : PairBits) : compressMask (expandMask v) = v := by
   funext i
@@ -125,6 +125,7 @@ theorem affine_antipode_commute : ∀ (p : AffineStationParameter) (k : ZMod 12)
 def maskAct (p : AffineStationParameter) (c : Mask) : Mask :=
   ⟨fun k => c.val (affineStationApply (affineStationInverse p) k),
     fun k => by
+      dsimp only
       rw [affine_antipode_commute (affineStationInverse p) k]
       exact c.property _⟩
 
@@ -152,7 +153,7 @@ theorem maskAct_set (p : AffineStationParameter) (c : Mask) :
     exact hx
 
 def maskMeet (c d : Mask) : Mask :=
-  ⟨fun k => c.val k * d.val k, fun k => by rw [← c.property k, ← d.property k]⟩
+  ⟨fun k => c.val k * d.val k, fun k => by dsimp only; rw [← c.property k, ← d.property k]⟩
 
 theorem binary_meet_membership : ∀ x y : ZMod 2,
     (x * y = 1 ↔ x = 1 ∧ y = 1) := by decide
@@ -236,7 +237,8 @@ def coupledMaskBitsEquiv : CoupledMaskState ≃ ZMod 12 × PairBits × PairBits 
 
 theorem coupled_mask_state_card : Nat.card CoupledMaskState = 49152 := by
   rw [Nat.card_congr coupledMaskBitsEquiv, Nat.card_eq_fintype_card]
-  simp [PairBits, Fintype.card_prod, Fintype.card_fun, ZMod.card]
+  simp only [PairBits, Fintype.card_prod, Fintype.card_fun, ZMod.card, Fintype.card_fin]
+  try norm_num
 
 theorem represented_key_card : Nat.card RepresentedKey = 49152 := by
   rw [← Nat.card_congr keyMaskCodec, coupled_mask_state_card]
