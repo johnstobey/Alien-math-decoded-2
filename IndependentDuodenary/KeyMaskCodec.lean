@@ -1,314 +1,256 @@
-/-
-RJM–J01 §IX: closed antipodal masks, affine action on masks, the exact
-49,152-state KeyMaskCodec, transition transport, and Clearing–Alignment
-intersection equivariance.
-
-Core Lean 4 only. No Mathlib import.
-Namespace: IndependentDuodenary.RJMJ01.
--/
 import IndependentDuodenary.OrientedFrame
+import IndependentDuodenary.SourceKeyRepresentation
 
-namespace IndependentDuodenary.RJMJ01
+/-! Exact codec between the station and two closed masks and the existing
+RepresentedKey carrier. This does not identify legacy register dynamics. -/
+namespace IndependentDuodenary
+namespace RJMJ01
 
-/-! ### Six-bit antipodally closed masks (§IX) -/
+def Mask := { c : ZMod 12 → ZMod 2 // ∀ k, c k = c (k + 6) }
 
-/-- Six independent membership bits for the antipodal pairs {i, i+6}, i = 0..5. -/
-structure Bits6 where
-  b0 : Bool
-  b1 : Bool
-  b2 : Bool
-  b3 : Bool
-  b4 : Bool
-  b5 : Bool
-  deriving DecidableEq
+def maskSet (c : Mask) : Set (ZMod 12) := {k | c.val k = 1}
 
-/-- Bit i of a six-bit mask (indices ≥ 6 are never used by `expand`). -/
-def Bits6.bitAt (u : Bits6) (i : Nat) : Bool :=
-  match i with
-  | 0 => u.b0
-  | 1 => u.b1
-  | 2 => u.b2
-  | 3 => u.b3
-  | 4 => u.b4
-  | _ => u.b5
+theorem maskSet_antipodal (c : Mask) (k : ZMod 12) :
+    k ∈ maskSet c ↔ k + 6 ∈ maskSet c := by
+  change c.val k = 1 ↔ c.val (k + 6) = 1
+  rw [← c.property k]
 
-/-- Expand six bits to the characteristic function of an antipodally closed subset of K. -/
-def expand (u : Bits6) : K → Bool := fun k => u.bitAt (k.val % 6)
+theorem binary_membership_iff_eq : ∀ x y : ZMod 2,
+    ((x = 1 ↔ y = 1) ↔ x = y) := by decide
 
-/-- Antipodal closure: k ∈ C ⇔ k+6 ∈ C. -/
-def IsClosed (C : K → Bool) : Prop := ∀ k : K, C (k + 6) = C k
+theorem antipodal_mask_characterization (c : ZMod 12 → ZMod 2) :
+    (∀ k, c k = 1 ↔ c (k + 6) = 1) ↔ (∀ k, c k = c (k + 6)) := by
+  constructor
+  · intro h k
+    exact (binary_membership_iff_eq _ _).mp (h k)
+  · intro h k
+    exact (binary_membership_iff_eq _ _).mpr (h k)
 
-/-- Read the six pair-representatives 0..5 of a closed set. -/
-def restrict (C : K → Bool) : Bits6 := ⟨C 0, C 1, C 2, C 3, C 4, C 5⟩
+def pairIndex (k : ZMod 12) : Fin 6 :=
+  ⟨k.val % 6, Nat.mod_lt _ (by decide)⟩
 
-theorem expand_isClosed (u : Bits6) : IsClosed (expand u) := by
+def pairLow (i : Fin 6) : ZMod 12 := (i.val : ZMod 12)
+def pairHigh (i : Fin 6) : ZMod 12 := pairLow i + 6
+
+theorem pairIndex_add_six : ∀ k : ZMod 12,
+    pairIndex (k + 6) = pairIndex k := by decide
+
+theorem pairIndex_low : ∀ i : Fin 6, pairIndex (pairLow i) = i := by decide
+
+theorem pairIndex_high : ∀ i : Fin 6, pairIndex (pairHigh i) = i := by decide
+
+theorem pair_representative : ∀ k : ZMod 12,
+    k = pairLow (pairIndex k) ∨ k = pairHigh (pairIndex k) := by decide
+
+theorem pairLow_lt : ∀ i : Fin 6, (pairLow i).val < 6 := by decide
+
+theorem pairHigh_not_lt : ∀ i : Fin 6, ¬ (pairHigh i).val < 6 := by decide
+
+theorem low_reconstruct : ∀ k : ZMod 12,
+    k.val < 6 → pairLow (pairIndex k) = k := by decide
+
+theorem high_reconstruct : ∀ k : ZMod 12,
+    ¬ k.val < 6 → pairHigh (pairIndex k) = k := by decide
+
+def ClosedMaskSet := { C : Set (ZMod 12) // ∀ k, k ∈ C ↔ k + 6 ∈ C }
+
+noncomputable def fromClosedMaskSet (C : ClosedMaskSet) : Mask := by
+  classical
+  refine ⟨fun k => if k ∈ C.val then 1 else 0, ?_⟩
   intro k
-  have h : ∀ x : K, (x + 6 : K).val % 6 = x.val % 6 := by decide
-  unfold expand
-  rw [h k]
+  by_cases h : k ∈ C.val
+  · have h' := (C.property k).mp h
+    simp [h, h']
+  · have h' : k + 6 ∉ C.val := fun hk => h ((C.property k).mpr hk)
+    simp [h, h']
 
-theorem restrict_expand (u : Bits6) : restrict (expand u) = u := by
-  cases u
+theorem binary_not_one_zero : ∀ x : ZMod 2, x ≠ 1 → x = 0 := by decide
+
+noncomputable def closedMaskSetEquiv : Mask ≃ ClosedMaskSet where
+  toFun c := ⟨maskSet c, maskSet_antipodal c⟩
+  invFun := fromClosedMaskSet
+  left_inv c := by
+    classical
+    apply Subtype.ext
+    funext k
+    by_cases h : c.val k = 1
+    · simp [fromClosedMaskSet, maskSet, h]
+    · have hz := binary_not_one_zero _ h
+      simp [fromClosedMaskSet, maskSet, hz]
+  right_inv C := by
+    classical
+    apply Subtype.ext
+    ext k
+    by_cases h : k ∈ C.val <;> simp [fromClosedMaskSet, maskSet, h]
+
+abbrev PairBits := Fin 6 → ZMod 2
+
+def compressMask (c : Mask) : PairBits := fun i => c.val (pairLow i)
+
+def expandMask (v : PairBits) : Mask :=
+  ⟨fun k => v (pairIndex k), fun k => by rw [pairIndex_add_six]⟩
+
+@[simp] theorem compress_expand (v : PairBits) : compressMask (expandMask v) = v := by
+  funext i
+  change v (pairIndex (pairLow i)) = v i
+  rw [pairIndex_low]
+
+@[simp] theorem expand_compress (c : Mask) : expandMask (compressMask c) = c := by
+  apply Subtype.ext
+  funext k
+  change c.val (pairLow (pairIndex k)) = c.val k
+  rcases pair_representative k with h | h
+  · exact congrArg c.val h.symm
+  · calc
+      c.val (pairLow (pairIndex k)) = c.val (pairHigh (pairIndex k)) :=
+        c.property (pairLow (pairIndex k))
+      _ = c.val k := congrArg c.val h.symm
+
+def maskEquivBits : Mask ≃ PairBits where
+  toFun := compressMask
+  invFun := expandMask
+  left_inv := expand_compress
+  right_inv := compress_expand
+
+theorem mask_card : Nat.card Mask = 64 := by
+  rw [Nat.card_congr maskEquivBits, Nat.card_eq_fintype_card]
+  simp [PairBits, Fintype.card_fun, ZMod.card]
+
+theorem closed_mask_set_card : Nat.card ClosedMaskSet = 64 := by
+  rw [← Nat.card_congr closedMaskSetEquiv, mask_card]
+
+theorem affine_antipode_commute : ∀ (p : AffineStationParameter) (k : ZMod 12),
+    affineStationApply p (k + 6) = affineStationApply p k + 6 := by decide
+
+def maskAct (p : AffineStationParameter) (c : Mask) : Mask :=
+  ⟨fun k => c.val (affineStationApply (affineStationInverse p) k),
+    fun k => by
+      rw [affine_antipode_commute (affineStationInverse p) k]
+      exact c.property _⟩
+
+theorem maskAct_antipodal (p : AffineStationParameter) (c : Mask) (k : ZMod 12) :
+    k ∈ maskSet (maskAct p c) ↔ k + 6 ∈ maskSet (maskAct p c) :=
+  maskSet_antipodal (maskAct p c) k
+
+theorem maskAct_set (p : AffineStationParameter) (c : Mask) :
+    maskSet (maskAct p c) = (affineStationPermutation p) '' maskSet c := by
+  ext k
+  change c.val (affineStationApply (affineStationInverse p) k) = 1 ↔
+    ∃ x, c.val x = 1 ∧ affineStationPermutation p x = k
+  have hi : affineStationApply (affineStationInverse p) k =
+      (affineStationPermutation p).symm k := by
+    change affineStationPermutation (affineStationInverse p) k =
+      (affineStationPermutation p).symm k
+    exact congrArg (fun f : Equiv.Perm (ZMod 12) => f k) (affine_permutation_inverse p)
+  rw [hi]
+  constructor
+  · intro h
+    exact ⟨(affineStationPermutation p).symm k, h,
+      (affineStationPermutation p).apply_symm_apply k⟩
+  · rintro ⟨x, hx, h⟩
+    rw [← h, (affineStationPermutation p).symm_apply_apply x]
+    exact hx
+
+def maskMeet (c d : Mask) : Mask :=
+  ⟨fun k => c.val k * d.val k, fun k => by rw [← c.property k, ← d.property k]⟩
+
+theorem binary_meet_membership : ∀ x y : ZMod 2,
+    (x * y = 1 ↔ x = 1 ∧ y = 1) := by decide
+
+theorem maskMeet_set (c d : Mask) : maskSet (maskMeet c d) = maskSet c ∩ maskSet d := by
+  ext k
+  change c.val k * d.val k = 1 ↔ c.val k = 1 ∧ d.val k = 1
+  exact binary_meet_membership _ _
+
+theorem maskAct_meet (p : AffineStationParameter) (c d : Mask) :
+    maskAct p (maskMeet c d) = maskMeet (maskAct p c) (maskAct p d) := by
+  apply Subtype.ext
   rfl
 
-theorem expand_restrict (C : K → Bool) (hC : IsClosed C) : expand (restrict C) = C := by
+def packMaskBits (aw fe : PairBits) : KeyComplement :=
+  fun k => if k.val < 6 then aw (pairIndex k) else fe (pairIndex k)
+
+def unpackAW (v : KeyComplement) : PairBits := fun i => v (pairLow i)
+def unpackFE (v : KeyComplement) : PairBits := fun i => v (pairHigh i)
+
+@[simp] theorem unpackAW_pack (aw fe : PairBits) : unpackAW (packMaskBits aw fe) = aw := by
+  funext i
+  simp [unpackAW, packMaskBits, pairLow_lt, pairIndex_low]
+
+@[simp] theorem unpackFE_pack (aw fe : PairBits) : unpackFE (packMaskBits aw fe) = fe := by
+  funext i
+  simp [unpackFE, packMaskBits, pairHigh_not_lt, pairIndex_high]
+
+@[simp] theorem pack_unpack (v : KeyComplement) : packMaskBits (unpackAW v) (unpackFE v) = v := by
   funext k
-  have key : ∀ j : Nat, (hj : j < 6) → (restrict C).bitAt j = C ⟨j, by omega⟩ := by
-    intro j hj
-    match j, hj with
-    | 0, _ => rfl
-    | 1, _ => rfl
-    | 2, _ => rfl
-    | 3, _ => rfl
-    | 4, _ => rfl
-    | 5, _ => rfl
-    | n + 6, h => exact absurd h (by omega)
-  unfold expand
-  rw [key (k.val % 6) (Nat.mod_lt _ (by decide))]
-  have hk := k.isLt
   by_cases h : k.val < 6
-  · congr 1
-    apply Fin.ext
-    show k.val % 6 = k.val
-    exact Nat.mod_eq_of_lt h
-  · have hx := hC ⟨k.val % 6, by omega⟩
-    have hxk : (⟨k.val % 6, by omega⟩ : K) + 6 = k := by
-      apply Fin.ext
-      show (k.val % 6 + 6) % 12 = k.val
-      omega
-    rw [hxk] at hx
-    exact hx.symm
+  · simp [packMaskBits, unpackAW, h, low_reconstruct k h]
+  · simp [packMaskBits, unpackFE, h, high_reconstruct k h]
 
-/-! ### Affine action on masks (§IX, §IV.3) -/
+def stationParts (k : ZMod 12) : KeyMetadata × KeyBinary :=
+  (⟨k.val % 3, Nat.mod_lt _ (by decide)⟩,
+    fun i => if i.val = 0 then ((k.val % 2 : ℕ) : ZMod 2)
+      else (((k.val / 2) % 2 : ℕ) : ZMod 2))
 
-/-- Pullback along g⁻¹ where g = (a,b), a a unit: g⁻¹ = (a, −ab), since every unit is self-inverse. -/
-def pullback (a b : K) (C : K → Bool) : K → Bool :=
-  fun j => C (affApply a (0 - a * b) j)
+def stationFromParts (p : KeyMetadata × KeyBinary) : ZMod 12 :=
+  ((9 * ((p.2 0).val + 2 * (p.2 1).val) + 4 * p.1.val : ℕ) : ZMod 12)
 
-theorem inverse_left : ∀ a b k : K, isUnit a = true →
-    affApply a (0 - a * b) (affApply a b k) = k := by
-  decide
+@[simp] theorem stationFromParts_parts : ∀ k : ZMod 12,
+    stationFromParts (stationParts k) = k := by decide
 
-theorem antipode_affine : ∀ a c k : K, isUnit a = true →
-    affApply a c (k + 6) = affApply a c k + 6 := by
-  decide
+@[simp] theorem stationParts_fromParts : ∀ p : KeyMetadata × KeyBinary,
+    stationParts (stationFromParts p) = p := by decide
 
-theorem pullback_isClosed (a b : K) (C : K → Bool) (ha : isUnit a = true)
-    (hC : IsClosed C) : IsClosed (pullback a b C) := by
-  intro k
-  unfold pullback
-  rw [antipode_affine a (0 - a * b) k ha]
-  exact hC _
+abbrev CoupledMaskState := ZMod 12 × Mask × Mask
 
-/-- Image of a closed mask under the affine map g = (a,b). -/
-def maskAct (a b : K) (u : Bits6) : Bits6 := restrict (pullback a b (expand u))
+def encodeKeyMask (s : CoupledMaskState) : RepresentedKey :=
+  ⟨(stationParts s.1).1, (stationParts s.1).2,
+    packMaskBits (compressMask s.2.1) (compressMask s.2.2)⟩
 
-theorem expand_maskAct (a b : K) (u : Bits6) (ha : isUnit a = true) :
-    expand (maskAct a b u) = pullback a b (expand u) :=
-  expand_restrict _ (pullback_isClosed a b _ ha (expand_isClosed u))
+def decodeKeyMask (q : RepresentedKey) : CoupledMaskState :=
+  (stationFromParts (q.metadata, q.binaryIntercept),
+    expandMask (unpackAW q.complementIntercept),
+    expandMask (unpackFE q.complementIntercept))
 
-/-- Pointwise bit-level meet (Clearing intersection of two masks). -/
-def meet (u v : Bits6) : Bits6 :=
-  ⟨u.b0 && v.b0, u.b1 && v.b1, u.b2 && v.b2, u.b3 && v.b3, u.b4 && v.b4, u.b5 && v.b5⟩
+@[simp] theorem decodeKeyMask_encodeKeyMask (s : CoupledMaskState) :
+    decodeKeyMask (encodeKeyMask s) = s := by
+  rcases s with ⟨k, aw, fe⟩
+  simp [encodeKeyMask, decodeKeyMask]
 
-theorem bitAt_meet (u v : Bits6) (j : Nat) :
-    (meet u v).bitAt j = (u.bitAt j && v.bitAt j) := by
-  cases u
-  cases v
-  rcases j with _ | _ | _ | _ | _ | _ | _ <;> rfl
+@[simp] theorem encodeKeyMask_decodeKeyMask (q : RepresentedKey) :
+    encodeKeyMask (decodeKeyMask q) = q := by
+  rcases q with ⟨m, b, v⟩
+  simp [encodeKeyMask, decodeKeyMask]
 
-theorem expand_meet (u v : Bits6) :
-    expand (meet u v) = fun k => expand u k && expand v k := by
-  funext k
-  unfold expand
-  exact bitAt_meet u v _
-
-theorem expand_injective (u v : Bits6) (h : expand u = expand v) : u = v := by
-  calc u = restrict (expand u) := (restrict_expand u).symm
-    _ = restrict (expand v) := by rw [h]
-    _ = v := restrict_expand v
-
-/-- Mask equivariance: the affine action commutes with intersection (§IX.1, `maskAct_meet`). -/
-theorem maskAct_meet (a b : K) (u v : Bits6) (ha : isUnit a = true) :
-    maskAct a b (meet u v) = meet (maskAct a b u) (maskAct a b v) := by
-  apply expand_injective
-  rw [expand_maskAct a b _ ha, expand_meet, expand_meet]
-  rw [expand_maskAct a b u ha, expand_maskAct a b v ha]
-  rfl
-
-/-! ### Six-bit ↔ Fin 64 (cardinality 64) -/
-
-/-- Pack six bits into a natural number < 64. -/
-def toNat (u : Bits6) : Nat :=
-  (if u.b0 then 1 else 0) + 2 * (if u.b1 then 1 else 0)
-    + 4 * (if u.b2 then 1 else 0) + 8 * (if u.b3 then 1 else 0)
-    + 16 * (if u.b4 then 1 else 0) + 32 * (if u.b5 then 1 else 0)
-
-/-- Unpack a natural number < 64 into six bits. -/
-def ofNat (n : Nat) : Bits6 :=
-  ⟨n % 2 == 1, (n / 2) % 2 == 1, (n / 4) % 2 == 1,
-    (n / 8) % 2 == 1, (n / 16) % 2 == 1, (n / 32) % 2 == 1⟩
-
-/-- Split all six Bool fields into concrete cases. -/
-theorem bits6_cases (u : Bits6) (P : Bits6 → Prop)
-    (h : ∀ a b c d e f : Bool, P ⟨a, b, c, d, e, f⟩) : P u := by
-  rcases u with ⟨a, b, c, d, e, f⟩
-  exact h a b c d e f
-
-theorem toNat_lt (u : Bits6) : toNat u < 64 := by
-  refine bits6_cases u (fun u => toNat u < 64) ?_
-  intro a b c d e f
-  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;> decide
-
-theorem ofNat_toNat (u : Bits6) : ofNat (toNat u) = u := by
-  refine bits6_cases u (fun u => ofNat (toNat u) = u) ?_
-  intro a b c d e f
-  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;> rfl
-
-theorem toNat_ofNat : ∀ n : Fin 64, toNat (ofNat n.val) = n.val := by
-  decide
-
-/-- The 64 six-bit masks are in bijection with Fin 64. -/
-def maskEquivBits : RJMEquiv Bits6 (Fin 64) where
-  toFun u := ⟨toNat u, toNat_lt u⟩
-  invFun n := ofNat n.val
-  left_inv := ofNat_toNat
-  right_inv := fun n => Fin.ext (toNat_ofNat n)
-
-/-- The six-bit carrier is the literal set of antipodally closed subsets (§IX). -/
-def closedMaskSetEquiv : RJMEquiv Bits6 {C : K → Bool // IsClosed C} where
-  toFun u := ⟨expand u, expand_isClosed u⟩
-  invFun C := restrict C.1
-  left_inv := restrict_expand
-  right_inv := fun C => Subtype.ext (expand_restrict C.1 C.2)
-
-/-! ### Kernel of the action and its 12 induced permutations (§VI.3) -/
-
-/-- The induced permutation of the 64 closed masks, as a table. -/
-def maskTable (a b : K) : List Nat :=
-  (List.range 64).map (fun n => toNat (maskAct a b (ofNat n)))
-
-/-- The action is trivial exactly on the four-element kernel {(1,0),(1,6),(7,0),(7,6)}. -/
-theorem maskAct_kernel : ∀ a b : K, isUnit a = true →
-    (maskTable a b = List.range 64 ↔
-      ((a = 1 ∧ b = 0) ∨ (a = 1 ∧ b = 6) ∨ (a = 7 ∧ b = 0) ∨ (a = 7 ∧ b = 6))) := by
-  decide
-
-/-- The 48 affine maps induce exactly twelve distinct permutations of the closed masks. -/
-theorem maskAct_image_count :
-    ((unitAffs.map (fun p => maskTable p.1 p.2)).eraseDups).length = 12 := by
-  decide
-
-/-! ### Station, codec, and carrier -/
-
-/-- Carrier S = K × M × M: station, Clearing–Alignment history AW, history FE. -/
-abbrev StationKey := K × Bits6 × Bits6
-
-/-- Coded carrier Q = Fin 3 × F₂² × F₂^12 (modality, two intercept bits, twelve complement bits). -/
-abbrev Coded := Fin 3 × Bool × Bool × Bits6 × Bits6
-
-/-- Intercept value e = b₀ + 2·b₁ (domain 0..3). -/
-def eOf (b0 b1 : Bool) : Nat := (if b0 then 1 else 0) + 2 * (if b1 then 1 else 0)
-
-/-- Station reconstruction k = 9e + 4m (mod 12). -/
-def kOf (m : Nat) (b0 b1 : Bool) : Nat := (9 * eOf b0 b1 + 4 * m) % 12
-
-theorem eOf_lt : ∀ b0 b1 : Bool, eOf b0 b1 < 4 := by decide
-
-theorem eOf_bits : ∀ b0 b1 : Bool,
-    (eOf b0 b1 % 2 == 1) = b0 ∧ (eOf b0 b1 / 2 == 1) = b1 := by
-  decide
-
-theorem kOf_crt : ∀ m : Fin 3, ∀ b0 b1 : Bool,
-    kOf m.val b0 b1 % 3 = m.val ∧ kOf m.val b0 b1 % 4 = eOf b0 b1 := by
-  decide
-
-theorem crt_station : ∀ x : K, kOf (x.val % 3) (x.val % 4 % 2 == 1) (x.val % 4 / 2 == 1)
-    = x.val := by
-  decide
-
-/-- encodeKeyMask(k, C_AW, C_FE) = (m, (b₀,b₁), σ) with m = k mod 3, e = k mod 4. -/
-def encodeKeyMask (s : StationKey) : Coded :=
-  (⟨s.1.val % 3, Nat.mod_lt _ (by decide)⟩,
-    (s.1.val % 4) % 2 == 1, (s.1.val % 4) / 2 == 1, s.2.1, s.2.2)
-
-/-- decodeKeyMask: the inverse, reconstructing k = 9e + 4m (mod 12). -/
-def decodeKeyMask : Coded → StationKey
-  | (m, b0, b1, aw, fe) =>
-    (⟨kOf m.val b0 b1, Nat.mod_lt _ (by decide)⟩, aw, fe)
-
-theorem decode_encode (s : StationKey) : decodeKeyMask (encodeKeyMask s) = s := by
-  obtain ⟨k, aw, fe⟩ := s
-  have hc := crt_station k
-  simp only [decodeKeyMask, encodeKeyMask]
-  congr 1
-  exact Fin.ext hc
-
-theorem encode_decode (q : Coded) : encodeKeyMask (decodeKeyMask q) = q := by
-  obtain ⟨m, b0, b1, aw, fe⟩ := q
-  have hm := (kOf_crt m b0 b1).1
-  have he := (kOf_crt m b0 b1).2
-  have hb := eOf_bits b0 b1
-  simp only [decodeKeyMask, encodeKeyMask]
-  have hmod : (⟨kOf m.val b0 b1 % 3, Nat.mod_lt _ (by decide)⟩ : Fin 3) = m :=
-    Fin.ext hm
-  rw [hmod]
-  rw [he, hb.1, hb.2]
-
-/-- The exact inverse KeyMaskCodec: S ≃ Q (49,152 states on both sides). -/
-def keyMaskCodec : RJMEquiv StationKey Coded where
+def keyMaskCodec : CoupledMaskState ≃ RepresentedKey where
   toFun := encodeKeyMask
   invFun := decodeKeyMask
-  left_inv := decode_encode
-  right_inv := encode_decode
+  left_inv := decodeKeyMask_encodeKeyMask
+  right_inv := encodeKeyMask_decodeKeyMask
 
-/-- Cardinality arithmetic: |S| = 12·64·64 = 49,152 and |Q| = 3·2·2·64·64 = 49,152. -/
-theorem carrier_cardinality : 12 * 64 * 64 = 49152 ∧ 3 * 2 * 2 * 64 * 64 = 49152 := by
-  decide
+def coupledMaskBitsEquiv : CoupledMaskState ≃ ZMod 12 × PairBits × PairBits where
+  toFun s := (s.1, compressMask s.2.1, compressMask s.2.2)
+  invFun s := (s.1, expandMask s.2.1, expandMask s.2.2)
+  left_inv s := by rcases s with ⟨k, aw, fe⟩; simp
+  right_inv s := by rcases s with ⟨k, aw, fe⟩; simp
 
-/-! ### Transition transport (§IX.3) -/
+theorem coupled_mask_state_card : Nat.card CoupledMaskState = 49152 := by
+  rw [Nat.card_congr coupledMaskBitsEquiv, Nat.card_eq_fintype_card]
+  simp [PairBits, Fintype.card_prod, Fintype.card_fun, ZMod.card]
 
-/-- Transported operation T̂ = encodeKeyMask ∘ T ∘ decodeKeyMask. -/
-def transportKeyMask (T : StationKey → StationKey) (q : Coded) : Coded :=
-  encodeKeyMask (T (decodeKeyMask q))
+theorem represented_key_card : Nat.card RepresentedKey = 49152 := by
+  rw [← Nat.card_congr keyMaskCodec, coupled_mask_state_card]
 
-/-- Commuting diagram, direction 1: T̂ ∘ Encode = Encode ∘ T. -/
-theorem transport_encode (T : StationKey → StationKey) (s : StationKey) :
-    transportKeyMask T (encodeKeyMask s) = encodeKeyMask (T s) := by
-  unfold transportKeyMask
-  rw [decode_encode]
+def transportKeyMask (T : CoupledMaskState → CoupledMaskState) :
+    RepresentedKey → RepresentedKey := encodeKeyMask ∘ T ∘ decodeKeyMask
 
-/-- Commuting diagram, direction 2: Decode ∘ T̂ = T ∘ Decode. -/
-theorem decode_transport (T : StationKey → StationKey) (q : Coded) :
-    decodeKeyMask (transportKeyMask T q) = T (decodeKeyMask q) := by
-  unfold transportKeyMask
-  rw [decode_encode]
+theorem transportKeyMask_encode (T : CoupledMaskState → CoupledMaskState)
+    (s : CoupledMaskState) : transportKeyMask T (encodeKeyMask s) = encodeKeyMask (T s) := by
+  simp [transportKeyMask, Function.comp_def]
 
-/-! ### Clearing–Alignment accumulation and frame-transport equivariance (§IX.1) -/
+theorem transportKeyMask_decode (T : CoupledMaskState → CoupledMaskState)
+    (q : RepresentedKey) : decodeKeyMask (transportKeyMask T q) = T (decodeKeyMask q) := by
+  simp [transportKeyMask, Function.comp_def]
 
-/-- Accumulate a closed input constraint π into both histories; the station is retained. -/
-def accumulate (π : Bits6) (s : StationKey) : StationKey :=
-  (s.1, meet s.2.1 π, meet s.2.2 π)
-
-/-- Effective mask: the intersection of the two histories. -/
-def effectiveMask (s : StationKey) : Bits6 := meet s.2.1 s.2.2
-
-/-- Affine action on a whole state: station forward, both histories by image. -/
-def actStation (a b : K) (s : StationKey) : StationKey :=
-  (affApply a b s.1, maskAct a b s.2.1, maskAct a b s.2.2)
-
-/-- Frame transport commutes with accumulation (`frameTransport_accumulate`, `frame_transport_equivariance`). -/
-theorem frame_transport_equivariance (a b : K) (π : Bits6) (s : StationKey)
-    (ha : isUnit a = true) :
-    actStation a b (accumulate π s) = accumulate (maskAct a b π) (actStation a b s) := by
-  obtain ⟨k, aw, fe⟩ := s
-  simp only [actStation, accumulate, maskAct_meet a b _ _ ha]
-
-/-- Coupled intersection transport: g[S'] = g[C_AW] ∩ g[C_FE] (`coupled_intersection_transport`). -/
-theorem coupled_intersection_transport (a b : K) (s : StationKey) (ha : isUnit a = true) :
-    maskAct a b (effectiveMask s) = effectiveMask (actStation a b s) := by
-  obtain ⟨k, aw, fe⟩ := s
-  simp only [effectiveMask, actStation]
-  exact maskAct_meet a b aw fe ha
-
-end IndependentDuodenary.RJMJ01
+end RJMJ01
+end IndependentDuodenary

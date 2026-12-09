@@ -1,0 +1,6 @@
+{
+  "status": "PRIOR_RUN_REPORTED_NOT_REEXECUTED_AT_PUBLICATION",
+  "scope": "Original Revision 1.1 reported Python finite reference run; recovered script must be rerun; no Lean compilation",
+  "total": 328805,
+  "failures": 0
+}
