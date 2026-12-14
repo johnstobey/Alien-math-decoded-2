@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "baseline_research_commit": "abd326b48e1ed4bf2292a48c9290e6f42a568815",
-  "library_named_theorems": 447,
+  "library_named_theorems": 494,
   "annotation_context": [
     "Missing mathematical bridge between finite protocol results and a Millennium Prize statement",
     "An archival dossier or checksum does not discharge a mathematical obligation"

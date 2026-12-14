@@ -1,6 +1,6 @@
 {
   "purpose": "research obligation register; not a submission readiness certificate",
-  "current_named_theorems": 447,
+  "current_named_theorems": 494,
   "new_proved_results": [
     "IndependentDuodenary.protocol_reachability_check_correct",
     "IndependentDuodenary.protocol_reachability_check_rejects_iff",

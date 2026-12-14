@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 447,
+  "count": 494,
   "audit_evidence": "verification/axioms-and-proofs.txt",
   "theorems": [
     {
@@ -1229,6 +1229,258 @@
       "external_prize_implication_established": false
     },
     {
+      "name": "IndependentDuodenary.RJMJ01.GeometricAdmission.admission_sound",
+      "module": "GeometricAdmission",
+      "source": "IndependentDuodenary/GeometricAdmission.lean",
+      "line": 17,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.GeometricAdmission.admission_complete",
+      "module": "GeometricAdmission",
+      "source": "IndependentDuodenary/GeometricAdmission.lean",
+      "line": 21,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.GeometricAdmission.admitted_iff",
+      "module": "GeometricAdmission",
+      "source": "IndependentDuodenary/GeometricAdmission.lean",
+      "line": 25,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.GeometricAdmission.reject_invalid",
+      "module": "GeometricAdmission",
+      "source": "IndependentDuodenary/GeometricAdmission.lean",
+      "line": 28,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.GeometricAdmission.reject_unauthorized",
+      "module": "GeometricAdmission",
+      "source": "IndependentDuodenary/GeometricAdmission.lean",
+      "line": 32,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.GeometricAdmission.decideAdmission_correct",
+      "module": "GeometricAdmission",
+      "source": "IndependentDuodenary/GeometricAdmission.lean",
+      "line": 40,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.GeometricAdmission.admission_transport",
+      "module": "GeometricAdmission",
+      "source": "IndependentDuodenary/GeometricAdmission.lean",
+      "line": 45,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.GeometricAdmission.frameTransport_accumulate",
+      "module": "GeometricAdmission",
+      "source": "IndependentDuodenary/GeometricAdmission.lean",
+      "line": 64,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.GeometricAdmission.effectiveMask_frameTransport",
+      "module": "GeometricAdmission",
+      "source": "IndependentDuodenary/GeometricAdmission.lean",
+      "line": 70,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.GeometricAdmission.frame_transport_equivariance",
+      "module": "GeometricAdmission",
+      "source": "IndependentDuodenary/GeometricAdmission.lean",
+      "line": 75,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.GeometricAdmission.coupled_intersection_transport",
+      "module": "GeometricAdmission",
+      "source": "IndependentDuodenary/GeometricAdmission.lean",
+      "line": 80,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.GeometricAdmission.keyMask_accumulate_transport",
+      "module": "GeometricAdmission",
+      "source": "IndependentDuodenary/GeometricAdmission.lean",
+      "line": 86,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.maskSet_antipodal",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 13,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.binary_membership_iff_eq",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 18,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.antipodal_mask_characterization",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 21,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.pairIndex_add_six",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 35,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.pairIndex_low",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 38,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.pairIndex_high",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 40,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.pair_representative",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 42,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.pairLow_lt",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 45,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.pairHigh_not_lt",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 47,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.low_reconstruct",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 49,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.high_reconstruct",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 52,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.binary_not_one_zero",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 67,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.mask_card",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 115,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.closed_mask_set_card",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 119,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.affine_antipode_commute",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 122,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.maskAct_antipodal",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 132,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.maskAct_set",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 136,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.binary_meet_membership",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 158,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.maskMeet_set",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 161,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.maskAct_meet",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 166,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.coupled_mask_state_card",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 238,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.represented_key_card",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 243,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.transportKeyMask_encode",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 249,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.transportKeyMask_decode",
+      "module": "KeyMaskCodec",
+      "source": "IndependentDuodenary/KeyMaskCodec.lean",
+      "line": 253,
+      "external_prize_implication_established": false
+    },
+    {
       "name": "IndependentDuodenary.conditional_level_return",
       "module": "MappingBoundary",
       "source": "IndependentDuodenary/MappingBoundary.lean",
@@ -1422,6 +1674,83 @@
       "module": "ModularCore",
       "source": "IndependentDuodenary/ModularCore.lean",
       "line": 53,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.orientation_multiplier_crt",
+      "module": "OrientedFrame",
+      "source": "IndependentDuodenary/OrientedFrame.lean",
+      "line": 33,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.orientation_multiplier_chi",
+      "module": "OrientedFrame",
+      "source": "IndependentDuodenary/OrientedFrame.lean",
+      "line": 37,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.chi_orientation_multiplier",
+      "module": "OrientedFrame",
+      "source": "IndependentDuodenary/OrientedFrame.lean",
+      "line": 40,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.oriented_frame_card",
+      "module": "OrientedFrame",
+      "source": "IndependentDuodenary/OrientedFrame.lean",
+      "line": 69,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.square_multiplier",
+      "module": "OrientedFrame",
+      "source": "IndependentDuodenary/OrientedFrame.lean",
+      "line": 79,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.triangle_multiplier",
+      "module": "OrientedFrame",
+      "source": "IndependentDuodenary/OrientedFrame.lean",
+      "line": 82,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.squareVertex_correct",
+      "module": "OrientedFrame",
+      "source": "IndependentDuodenary/OrientedFrame.lean",
+      "line": 85,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.triangleVertex_correct",
+      "module": "OrientedFrame",
+      "source": "IndependentDuodenary/OrientedFrame.lean",
+      "line": 93,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.affine_three_point_reconstruction",
+      "module": "OrientedFrame",
+      "source": "IndependentDuodenary/OrientedFrame.lean",
+      "line": 101,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.station_three_point_reconstruction",
+      "module": "OrientedFrame",
+      "source": "IndependentDuodenary/OrientedFrame.lean",
+      "line": 109,
+      "external_prize_implication_established": false
+    },
+    {
+      "name": "IndependentDuodenary.RJMJ01.affine_three_points_separate",
+      "module": "OrientedFrame",
+      "source": "IndependentDuodenary/OrientedFrame.lean",
+      "line": 115,
       "external_prize_implication_established": false
     },
     {

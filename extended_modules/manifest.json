@@ -2,7 +2,7 @@
   "generator": "scripts/generate_incremental_proofs.py",
   "generated_theorems": 10000,
   "proof_families": 10,
-  "baseline_declarations": 463,
+  "baseline_declarations": 510,
   "baseline": {
     "declarations": [
       {
@@ -881,6 +881,186 @@
         "line": 273
       },
       {
+        "file": "IndependentDuodenary/GeometricAdmission.lean",
+        "name": "admission_sound",
+        "line": 17
+      },
+      {
+        "file": "IndependentDuodenary/GeometricAdmission.lean",
+        "name": "admission_complete",
+        "line": 21
+      },
+      {
+        "file": "IndependentDuodenary/GeometricAdmission.lean",
+        "name": "admitted_iff",
+        "line": 25
+      },
+      {
+        "file": "IndependentDuodenary/GeometricAdmission.lean",
+        "name": "reject_invalid",
+        "line": 28
+      },
+      {
+        "file": "IndependentDuodenary/GeometricAdmission.lean",
+        "name": "reject_unauthorized",
+        "line": 32
+      },
+      {
+        "file": "IndependentDuodenary/GeometricAdmission.lean",
+        "name": "decideAdmission_correct",
+        "line": 40
+      },
+      {
+        "file": "IndependentDuodenary/GeometricAdmission.lean",
+        "name": "admission_transport",
+        "line": 45
+      },
+      {
+        "file": "IndependentDuodenary/GeometricAdmission.lean",
+        "name": "frameTransport_accumulate",
+        "line": 64
+      },
+      {
+        "file": "IndependentDuodenary/GeometricAdmission.lean",
+        "name": "effectiveMask_frameTransport",
+        "line": 70
+      },
+      {
+        "file": "IndependentDuodenary/GeometricAdmission.lean",
+        "name": "frame_transport_equivariance",
+        "line": 75
+      },
+      {
+        "file": "IndependentDuodenary/GeometricAdmission.lean",
+        "name": "coupled_intersection_transport",
+        "line": 80
+      },
+      {
+        "file": "IndependentDuodenary/GeometricAdmission.lean",
+        "name": "keyMask_accumulate_transport",
+        "line": 86
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "maskSet_antipodal",
+        "line": 13
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "binary_membership_iff_eq",
+        "line": 18
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "antipodal_mask_characterization",
+        "line": 21
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "pairIndex_add_six",
+        "line": 35
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "pairIndex_low",
+        "line": 38
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "pairIndex_high",
+        "line": 40
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "pair_representative",
+        "line": 42
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "pairLow_lt",
+        "line": 45
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "pairHigh_not_lt",
+        "line": 47
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "low_reconstruct",
+        "line": 49
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "high_reconstruct",
+        "line": 52
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "binary_not_one_zero",
+        "line": 67
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "mask_card",
+        "line": 115
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "closed_mask_set_card",
+        "line": 119
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "affine_antipode_commute",
+        "line": 122
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "maskAct_antipodal",
+        "line": 132
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "maskAct_set",
+        "line": 136
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "binary_meet_membership",
+        "line": 158
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "maskMeet_set",
+        "line": 161
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "maskAct_meet",
+        "line": 166
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "coupled_mask_state_card",
+        "line": 238
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "represented_key_card",
+        "line": 243
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "transportKeyMask_encode",
+        "line": 249
+      },
+      {
+        "file": "IndependentDuodenary/KeyMaskCodec.lean",
+        "name": "transportKeyMask_decode",
+        "line": 253
+      },
+      {
         "file": "IndependentDuodenary/MappingBoundary.lean",
         "name": "conditional_level_return",
         "line": 12
@@ -1019,6 +1199,61 @@
         "file": "IndependentDuodenary/ModularCore.lean",
         "name": "zero_divisor_mod_144",
         "line": 53
+      },
+      {
+        "file": "IndependentDuodenary/OrientedFrame.lean",
+        "name": "orientation_multiplier_crt",
+        "line": 33
+      },
+      {
+        "file": "IndependentDuodenary/OrientedFrame.lean",
+        "name": "orientation_multiplier_chi",
+        "line": 37
+      },
+      {
+        "file": "IndependentDuodenary/OrientedFrame.lean",
+        "name": "chi_orientation_multiplier",
+        "line": 40
+      },
+      {
+        "file": "IndependentDuodenary/OrientedFrame.lean",
+        "name": "oriented_frame_card",
+        "line": 69
+      },
+      {
+        "file": "IndependentDuodenary/OrientedFrame.lean",
+        "name": "square_multiplier",
+        "line": 79
+      },
+      {
+        "file": "IndependentDuodenary/OrientedFrame.lean",
+        "name": "triangle_multiplier",
+        "line": 82
+      },
+      {
+        "file": "IndependentDuodenary/OrientedFrame.lean",
+        "name": "squareVertex_correct",
+        "line": 85
+      },
+      {
+        "file": "IndependentDuodenary/OrientedFrame.lean",
+        "name": "triangleVertex_correct",
+        "line": 93
+      },
+      {
+        "file": "IndependentDuodenary/OrientedFrame.lean",
+        "name": "affine_three_point_reconstruction",
+        "line": 101
+      },
+      {
+        "file": "IndependentDuodenary/OrientedFrame.lean",
+        "name": "station_three_point_reconstruction",
+        "line": 109
+      },
+      {
+        "file": "IndependentDuodenary/OrientedFrame.lean",
+        "name": "affine_three_points_separate",
+        "line": 115
       },
       {
         "file": "IndependentDuodenary/PipelineSynthesis.lean",
@@ -2322,7 +2557,7 @@
       }
     ],
     "source_sha256": {
-      "IndependentDuodenary.lean": "c6de32f89d4da270a59876372088a104cb1406a84254f07e38f008d8526bd6d2",
+      "IndependentDuodenary.lean": "b62f9a1999c092e61890e342486f3b1744ecb982199094fb5c24c599c3529c23",
       "IndependentDuodenary/AcceptanceNormalization.lean": "252d6847114950d597fbb9a2e04021466712d9d93331ffae2b8ae091249fdadf",
       "IndependentDuodenary/AffineStations.lean": "cec28ffd74ff7761156826eb23021fd4417b45612a0e9b50cb30c4f469922f8d",
       "IndependentDuodenary/BinaryBridge.lean": "229b7fc2c9baa2eb0153fa30293efb1e85ec1cd9e209e2b8a711482ca555499d",
@@ -2332,9 +2567,12 @@
       "IndependentDuodenary/ComplexityEncoding.lean": "6f46a8e7b9d3ff6dab5483642bd49df6dbfbb6db1663ef18e7f4b1e638398eee",
       "IndependentDuodenary/EncodingIntegrity.lean": "799575c011dd618ee095cb2456ee493ba38805796aa14181f88d0cef44cc0f46",
       "IndependentDuodenary/FulguriteSAT.lean": "ad1f3da9fb441480122ae30f1f06a515ece5a64636837a0046287fd07e3668b8",
+      "IndependentDuodenary/GeometricAdmission.lean": "09593bee6d78f7fc2f85082cc8b56a7f442059ef6febfdb8dfafe3ffedc0765c",
+      "IndependentDuodenary/KeyMaskCodec.lean": "ff78d325ecb4bf24e5b4204507d3fde3a4a91e563c1c3dc2b1bd30d3debd619f",
       "IndependentDuodenary/MappingBoundary.lean": "75281f116347ced502576c32d6285e05c0c22372dac6bdc893a6e64f8a9ebd88",
       "IndependentDuodenary/MillenniumBridge.lean": "fbf5758de1955cd128ead4906559036c37d75028e42839171668c27b5d888056",
       "IndependentDuodenary/ModularCore.lean": "397788a4e2a900560e6b1b46a63383ee7a622ae23a204fd876a964ffdfc7a8c7",
+      "IndependentDuodenary/OrientedFrame.lean": "6e54e6d2405b47a0eef2b73f250036d2584713b0a5139abad3f370bf0839c8cf",
       "IndependentDuodenary/PipelineHarness.lean": "91faa28f3e443a339335e75b1905a879fae485f4bd23b1a4a53772db0b0e0d56",
       "IndependentDuodenary/PipelineSynthesis.lean": "b585e5ef3179210677e92a2273b8e67ca717cac5843cf812306001b71f1add08",
       "IndependentDuodenary/PostMicrocode.lean": "d2bb70fab816a831d96804d29f106051c6ba474941fdb820231d2c8fb17d0f46",
