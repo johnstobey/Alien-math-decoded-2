@@ -7,3 +7,9 @@
 Conserve original source identities and distinguish historical receipts from current head.
 
 Frozen inspection: `456d1da8bd295aeb44ff5c7c7854a0729bfacadf` (main). Historical evidence is not a fresh execution or acceptance receipt.
+
+
+<!-- GI-SYNC-01:PORTFOLIO:v1 -->
+## GI-SYNC-01 reconciliation
+Resolve owner-maintained canonical references through authorized access; do not publish restricted source details.
+<!-- GI-SYNC-01:PORTFOLIO:END -->

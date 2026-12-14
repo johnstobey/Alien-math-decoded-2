@@ -178,3 +178,11 @@ actual four-symbol `PrizeMachine` code and 17 supporting theorems, bringing the
 library inventory to 447. Each combined source write/move instruction takes
 exactly two target instructions. This single-tape component is partial evidence
 for 1.14; the general multi-tape compiler remains open, with 64 open entries.
+
+
+<!-- GI-SYNC-01:PORTFOLIO:v1 -->
+## GI-SYNC-01 reconciliation
+Preserve existing documented repository scope and interfaces.
+Existing documented accomplishments remain within their original verification and acceptance scope.
+See GI-SYNC-01.md for integration boundaries.
+<!-- GI-SYNC-01:PORTFOLIO:END -->

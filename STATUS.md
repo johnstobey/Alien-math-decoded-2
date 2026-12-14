@@ -9,3 +9,10 @@ Conserve formal results; continue the open general multi-tape compiler and remai
 [Continuation](CONTINUATION.md)
 
 Frozen inspection: `456d1da8bd295aeb44ff5c7c7854a0729bfacadf` (main). Historical evidence is not a fresh execution or acceptance receipt.
+
+
+<!-- GI-SYNC-01:PORTFOLIO:v1 -->
+## GI-SYNC-01 reconciliation
+Existing documented accomplishments remain within their original verification and acceptance scope.
+Target deployment and acceptance are not established by this candidate.
+<!-- GI-SYNC-01:PORTFOLIO:END -->

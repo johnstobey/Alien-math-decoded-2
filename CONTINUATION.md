@@ -15,3 +15,9 @@ Frontier and next operation: Conserve formal results; continue the open general 
 Retain exact output and evidence; do not reset completed work.
 
 Frozen inspection: `456d1da8bd295aeb44ff5c7c7854a0729bfacadf` (main). Historical evidence is not a fresh execution or acceptance receipt.
+
+
+<!-- GI-SYNC-01:PORTFOLIO:v1 -->
+## GI-SYNC-01 reconciliation
+Recover exact source and permitted scope; verify applicable crosswalk against existing runtime or formal proof suite. Use existing issue and acceptance records.
+<!-- GI-SYNC-01:PORTFOLIO:END -->

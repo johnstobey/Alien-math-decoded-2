@@ -7,3 +7,9 @@ Conserve formal results; continue the open general multi-tape compiler and remai
 Existing assignments remain controlling; no new acceptance gate.
 
 Frozen inspection: `456d1da8bd295aeb44ff5c7c7854a0729bfacadf` (main). Historical evidence is not a fresh execution or acceptance receipt.
+
+
+<!-- GI-SYNC-01:PORTFOLIO:v1 -->
+## GI-SYNC-01 reconciliation
+Retain actual substantive dependencies and avoid duplicate work.
+<!-- GI-SYNC-01:PORTFOLIO:END -->
