@@ -2,7 +2,7 @@
 
 - Lean: 4.14.0, compiler commit `410fab728470` (Linux release).
 - mathlib: v4.14.0, Git commit `4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84`.
-- Project library: twenty-nine modules; 494 theorem declarations.
+- Project library: thirty-two modules; 494 theorem declarations.
 - `lake build`: passed, exit status 0; see `local-build.txt`.
 - `python3 scripts/audit.py`: passed, exit status 0; see
   `axioms-and-proofs.txt` and the per-theorem index `THEOREMS.md`.
@@ -99,7 +99,7 @@ build, warning-free checks, fifteen canonical guards, synthesis guards and all
 thirteen executable checks passed. The executable output is retained in
 `pipeline-execution.txt`.
 
-Final local audit: all 447 theorem declarations passed, permitting only the
+Final local audit: all 494 theorem declarations passed, permitting only the
 standard Lean axiom union already listed. The placeholder scan also covers
 the native launcher and example sources. All newly added modules, the
 refactored dynamics module and both runners elaborate without diagnostics.
@@ -183,6 +183,6 @@ Seventeen new declarations compile four-symbol, single-tape write/move
 instructions into the actual `PrizeMachine` type, with four finite control
 phases per source state and exactly two actual target transitions per source
 transition. Initialization, arbitrary finite runs, head acceptance and halting
-correspondence at macrostep boundaries are checked. Current library: 447.
+correspondence at macrostep boundaries are checked. Current library: 494.
 This component does not close the general multi-tape/alphabet compiler; 1.14
 and all 64 previously open entries remain open. See [POST_MICROCODE.md](POST_MICROCODE.md).
