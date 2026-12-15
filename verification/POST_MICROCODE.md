@@ -2,7 +2,7 @@
 
 Complete code: `IndependentDuodenary/PostMicrocode.lean`.
 Boundary checks: `examples/PostMicrocodeBoundary.lean`.
-This adds 17 named library declarations, for a total of 494. The general
+This adds 17 named library declarations, for a stage total of 447. The later full-library audited total is 494 (47 further declarations). The general
 obligation 1.14 is still open, with its original acceptance criterion unchanged.
 
 ## Concrete source and target machines
